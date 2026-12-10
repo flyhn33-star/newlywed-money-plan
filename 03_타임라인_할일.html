@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 신혼부부 타임라인 · 할일</title><style>
+:root{--bg:#f4f2ee;--ink:#141414;--sub:#666;--line:#e2ded7;--or:#f26a10;--or2:#fff1e6;--card:#fff;--ok:#1f9d6b;--bad:#d64545}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;line-height:1.55}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:rgba(244,242,238,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav a{padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:#fff;border:1px solid var(--line)}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+.kicker{text-align:center;color:var(--or);font-weight:800;letter-spacing:.18em;font-size:15px}
+h1{text-align:center;font-size:clamp(36px,6vw,68px);margin:.15em 0 .2em;letter-spacing:-.03em;font-weight:900}
+h1 em{font-style:normal;color:var(--or)}
+.lead{text-align:center;font-size:19px;color:#333;max-width:820px;margin:0 auto 34px}
+.lead b{color:var(--ink)}
+h2{font-size:24px;margin:48px 0 14px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin:10px 0 8px}
+.step{position:relative;padding:20px 8px;text-align:center}
+.step:before,.step:after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--ink)}
+.step:before{top:0;left:0;border-right:0;border-bottom:0}.step:after{bottom:0;right:0;border-left:0;border-top:0}
+.step .ic{font-size:28px}.step .num{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;font-size:11px;font-weight:700;margin:6px 0}
+.step small{display:block;color:var(--sub);font-size:13px}.step b{font-size:15px}
+.step.hl b{color:var(--or)}
+.note{text-align:center;color:var(--sub);font-size:14px}.note b{color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h3{margin:0 0 12px;font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px dashed var(--line);text-align:left}
+td input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:right;background:#fcfbf9}
+td input.txt{text-align:left}
+input:focus,select:focus{outline:2px solid var(--or);border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi small{color:var(--sub);font-size:13px}.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.kpi .t{font-size:13px;margin-top:4px}
+.good{color:var(--ok)}.warn{color:var(--or)}.badc{color:var(--bad)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--or2);color:var(--or);font-size:12px;font-weight:700}
+.btn{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.disc{margin-top:40px;font-size:12.5px;color:var(--sub);text-align:center}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media print{nav,.btn{display:none}body{background:#fff}}
+/* ===== 모션: 단계 흐름 ===== */
+.flow{position:relative}
+.flow .rail{position:absolute;left:4%;right:4%;top:50%;height:2px;background:repeating-linear-gradient(90deg,#cfc9bf 0 8px,transparent 8px 14px);z-index:0}
+.flow .coin{position:absolute;top:calc(50% - 9px);left:4%;width:18px;height:18px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(242,106,16,.18),0 0 18px rgba(242,106,16,.6);z-index:2;animation:coin 7s linear infinite}
+@keyframes coin{0%{left:3%;opacity:0}4%{opacity:1}96%{opacity:1}100%{left:95%;opacity:0}}
+.flow .step{z-index:1;background:rgba(244,242,238,.85);animation:lit 7s infinite;animation-delay:calc(var(--i) * 1s)}
+.flow .step .ic{display:inline-block;animation:pop 7s infinite;animation-delay:calc(var(--i) * 1s)}
+@keyframes lit{0%,14%{background:rgba(244,242,238,.85)}3%,9%{background:var(--or2)}}
+@keyframes pop{0%,14%{transform:scale(1)}4%{transform:scale(1.35) rotate(-6deg)}8%{transform:scale(1)}}
+.flow .step:nth-child(n){--c:var(--ink)}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.flow .coin,.flow .step,.flow .step .ic{animation:none}.reveal{opacity:1;transform:none}}
+
+@media(max-width:900px){.flow .rail,.flow .coin{display:none}}
+</style>
+<style>
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:40px 0 10px}
+.tl .line{position:absolute;left:3%;right:3%;top:58px;height:4px;background:#e2ded7;border-radius:4px}
+.tl .line i{display:block;height:100%;width:0;background:var(--or);border-radius:4px;transition:width 2.4s cubic-bezier(.2,.7,.2,1)}
+.ms{text-align:center;position:relative;opacity:0;transform:translateY(14px);transition:.6s}
+.ms.in{opacity:1;transform:none}
+.ms .dot{width:26px;height:26px;margin:7px auto 12px;border-radius:50%;background:#fff;border:4px solid var(--ink);position:relative;z-index:1}
+.ms.now .dot{background:var(--or);border-color:var(--or);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,106,16,.55)}100%{box-shadow:0 0 0 18px rgba(242,106,16,0)}}
+.ms small{color:var(--sub);font-size:12.5px}.ms b{display:block;font-size:15px}.ms p{font-size:12.5px;color:#555;margin:6px 4px 0}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer;transition:background .2s}
+.todo li:hover{background:#fcfaf7}
+.todo .cb{flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-size:14px;color:#fff;transition:.25s}
+.todo li.done .cb{background:var(--or);border-color:var(--or);transform:rotate(-8deg) scale(1.08)}
+.todo li.done .tx{text-decoration:line-through;color:#aaa}
+.todo .tx small{display:block;color:var(--sub);font-size:12.5px}
+.todo .d{margin-left:auto;flex:none}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.big{font-size:26px;font-weight:900}
+.add{display:flex;gap:8px;margin-top:12px}.add input{flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.weekgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:96px;font-size:12.5px}
+.day.today{border:2px solid var(--or);box-shadow:0 0 0 4px var(--or2)}
+.day .dn{font-weight:800;font-size:13px;margin-bottom:6px}.day .dn span{color:var(--sub);font-weight:500}
+.day div.t{background:var(--or2);border-radius:6px;padding:3px 6px;margin-bottom:4px}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,1fr)}.tl .line{display:none}.weekgrid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<nav><a href="index.html">🏠</a><a href="01_재무현황_목표.html">① 재무현황·목표</a><a href="02_극대화전략_포트폴리오.html">② 극대화 전략·포트폴리오</a><a class="on" href="03_타임라인_할일.html">③ 타임라인·할일</a><a href="04_신혼여행_갓챠.html">④ 신혼여행 갓챠</a></nav>
+<!-- ===== 정책·뉴스 배너 (공통) ===== -->
+<style>
+.pb{background:#141414;color:#fff;border-bottom:3px solid var(--or)}
+.pb-in{max-width:1180px;margin:0 auto;padding:14px 24px}
+.pb-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pb-top b{font-size:15px}.pb-top .y{display:flex;gap:6px;align-items:center;font-size:13px;color:#ccc}
+.pb-top input{width:70px;padding:5px 7px;border-radius:7px;border:0;font:inherit;font-weight:700;text-align:center}
+.pb-tg{background:var(--or);color:#fff;border:0;border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.pb-tick{overflow:hidden;white-space:nowrap;margin-top:10px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.pb-tick div{display:inline-block;animation:pbscroll 60s linear infinite}
+.pb-tick:hover div{animation-play-state:paused}
+.pb-tick a{color:#fff;text-decoration:none;margin-right:42px;font-size:13.5px}
+.pb-tick a:hover{color:#ffb070;text-decoration:underline}
+.pb-tick a i{font-style:normal;color:var(--or);font-weight:800;margin-right:6px}
+@keyframes pbscroll{to{transform:translateX(-50%)}}
+.pb-body{display:none;margin-top:14px}.pb.open .pb-body{display:block}
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.pb-c{background:#222;border:1px solid #333;border-radius:14px;padding:13px 15px;font-size:13px;color:#ddd}
+.pb-c h4{margin:0 0 6px;font-size:14.5px;color:#fff;display:flex;justify-content:space-between;gap:6px}
+.pb-c a{color:#ffb070}
+.pb-c .who{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pb-c .who span{border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700}
+.ok{background:#1f9d6b}.no{background:#555;color:#bbb}.mid{background:#c88a00}
+.st{font-size:11px;padding:2px 8px;border-radius:99px;white-space:nowrap;align-self:flex-start}
+.st.f{background:#1f9d6b}.st.p{background:#c88a00}.st.e{background:#d64545}
+.pb-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pb-links a{background:#fff;color:#141414;text-decoration:none;font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:99px}
+.pb-news{margin:12px 0 0;padding:0;list-style:none;columns:2 320px;font-size:13px}
+.pb-news li{break-inside:avoid;margin-bottom:6px}.pb-news a{color:#fff}.pb-news small{color:#999}
+.pb-note{font-size:11.5px;color:#999;margin-top:10px}
+@media print{.pb{display:none}}
+</style>
+<div class="pb" id="pb"><div class="pb-in">
+  <div class="pb-top">
+    <b>🇰🇷 신혼부부 정부 혜택 · 최신 뉴스 <span style="color:#999;font-weight:400;font-size:12px">2026.12.10 기준</span></b>
+    <span class="y">출생연도 <input id="pbA" type="number" value="1990"> & <input id="pbB" type="number" value="1996"> <span id="pbAge"></span></span>
+    <button class="pb-tg" id="pbTg">혜택 자세히 ▼</button>
+  </div>
+  <div class="pb-tick"><div id="pbTick"></div></div>
+  <div class="pb-body">
+    <div class="pb-grid" id="pbGrid"></div>
+    <div class="pb-links">
+      <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로 (출산·아동 지원)</a>
+      <a href="https://nhuf.molit.go.kr" target="_blank" rel="noopener">주택도시기금 (디딤돌·버팀목)</a>
+      <a href="https://www.hf.go.kr" target="_blank" rel="noopener">한국주택금융공사 (보금자리론·전세보증)</a>
+      <a href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 (신혼 특공)</a>
+      <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 (세액공제·증여신고)</a>
+      <a href="https://www.youthcenter.go.kr" target="_blank" rel="noopener">온통청년 (청년정책 검색)</a>
+      <a href="https://www.korea.kr" target="_blank" rel="noopener">정책브리핑</a>
+    </div>
+    <ul class="pb-news" id="pbNews"></ul>
+    <p class="pb-note">나이는 결혼 예정월(2027년 5월) 기준 만 나이로, 생일이 지났다고 가정한 대략값입니다. ‘확정’ = 시행 중 또는 예산·법 통과, ‘추진’ = 발표·예산안 단계라 바뀔 수 있음. 신청 전 위 공식 사이트에서 최종 조건을 꼭 확인하세요.</p>
+  </div>
+</div></div>
+<script>
+(function(){
+// [제목, 상태(f확정/p추진/e마감임박), 설명, 최대 만나이(0=제한없음), 링크]
+const P=[
+ ['💍 결혼 세액공제 100만원','e','2024~2026년 혼인신고 부부 1인 50만원(부부 100만원), 생애 1회. 정부는 연장하지 않기로 함 → <b>2026.12.31까지 신고분만</b>. 국회에 연장 법안 발의돼 있으나 미정.',0,'https://www.munhwa.com/article/11596884'],
+ ['💵 혼인지원금 100만원 (2027~)','p','세액공제 대신 2027년 혼인신고 부부에게 현금 1인 50만원 지급 추진 보도. 예산 반영·지급요건 공식 확인 필요.',0,'https://www.ytn.co.kr/_cs/_ln_0102_202607271307437492_005.html'],
+ ['👶 아이맞이지원금 (출산)','f','2027.1.1 이후 출생아부터 첫째 1,000만·둘째 1,200만·셋째 1,500만원(지방 우대지역 더 많음), 1년간 4회 분할. 예산 국회 통과, 아동수당법 개정 후 시행.',0,'https://www.ajunews.com/view/20261202220637744'],
+ ['🧒 아동기본수당','f','아동수당 확대 개편 — 기본 월 20만원, 지방우대 월 30만원. 시행 시기·대상 연령은 법 개정 확인.',0,'https://www.ibabynews.com/news/articleView.html?idxno=157557'],
+ ['🏠 청년특례 전세대출보증','f','2026년 10월부터 대상 <b>만 39세 이하</b>로 확대. 한도 최대 2억, 신혼부부·유자녀는 최대 3억.',39,'https://kspotly.com/youth-jeonse-loan-39-2026/'],
+ ['🔑 청년미래보금자리론','p','만 39세 이하 생애최초, 연소득 7,000만 이하, 4억 이하·85㎡ 이하 비아파트 구입 시 LTV 최대 80%. 2027년 1월 출시 예정 보도.',39,'https://www.kmib.co.kr/article/view.asp?arcid=9000002866&code=61141111&stg=wm_rank'],
+ ['📉 신혼 정책대출 "결혼 페널티" 완화','f','8·13 대책: 신혼부부는 <b>둘 중 한 명만</b> 연소득 7,000만 이하면 보금자리론·디딤돌·버팀목 이용 가능하도록 완화.',0,'https://m.news.nate.com/view/20260813n27537'],
+ ['🏡 디딤돌·버팀목 신혼부부 / 신생아 특례','f','신혼 전용 구입·전세 대출 (부부합산 소득·순자산 기준 있음). 출산 시 신생아 특례 소득기준 크게 완화(맞벌이 최대 2억 안내). 수치는 공식 고시 확인.',0,'https://nhuf.molit.go.kr'],
+ ['💰 청년미래적금','f','만 19~34세, 정부 기여금 매칭 적금(2026.6 출시). 가입 중 35세 넘어도 유지 가능. 추가 가입 일정은 금융위 공지 확인.',34,'https://www.korea.kr/multi/visualNewsView.do?newsId=148966732'],
+ ['🏘️ 청년전용 버팀목 전세대출','f','만 19~34세 저금리 전세대출. 39세 확대는 HF 보증 상품 얘기이고 버팀목 청년전용은 34세 유지로 보도됨.',34,'https://kspotly.com/youth-jeonse-loan-39-2026/'],
+ ['📝 청약 신혼부부·신생아 특별공급','f','혼인 기간 요건(공고별 상이) 충족 시 특공. 혼인신고일이 혼인기간 기산점 → 신고 시기와 함께 계산.',0,'https://www.applyhome.co.kr'],
+ ['🎁 혼인 증여재산 공제 1억','f','혼인신고 전후 2년 내 직계존속 증여 시 기본 5,000만에 1억 추가 공제(1인 최대 1.5억). 양가 지원금 있으면 신고 필수.',0,'https://www.hometax.go.kr']];
+const N=[
+ ['예산','2027년 예산 825조원 국회 통과 (12/2)','아주경제','https://www.ajunews.com/view/20261202220637744'],
+ ['출산','2027년 첫째 지원금 현금 1,000만원, 네 번 나눠 지급','뉴스와','https://www.news-wa.com/article/life/lifeinfo/2026/12/09/20261209500033'],
+ ['출산','첫째 1000만원·아동수당 월 20만원…내년 출산·양육 지원 확 바뀐다','베이비뉴스','https://www.ibabynews.com/news/articleView.html?idxno=157557'],
+ ['결혼','혼인세액공제 올해 일몰…저출생 세제 주목','문화일보','https://www.munhwa.com/article/11596884'],
+ ['결혼','정부가 결혼 축의금 100만원 지급…세액공제 대신 추진','YTN','https://www.ytn.co.kr/_cs/_ln_0102_202607271307437492_005.html'],
+ ['결혼','결혼하면 100만원·둘째 낳으면 1200만원…2027년 달라지는 정부 지원','뉴스웨이','https://www.newsway.co.kr/news/view?ud=2026090114155887082'],
+ ['주거','‘결혼 페널티’ 풀고 청년 LTV 80%…정책대출 지원 확대','국민일보','https://www.kmib.co.kr/article/view.asp?arcid=9000002866&code=61141111&stg=wm_rank'],
+ ['주거','"결혼하면 대출 탈락" 없앤다…청년 주거사다리 [8·13대책]','네이트뉴스','https://m.news.nate.com/view/20260813n27537'],
+ ['주거','8.13 부동산대책, 청년·신혼부부 지원 핵심 정리','카카오페이','https://contents.kakaopay.com/contents/2422'],
+ ['청년','청년미래적금 궁금증 총정리','정책브리핑','https://www.korea.kr/multi/visualNewsView.do?newsId=148966732'],
+ ['청년','청년미래적금 출시 안내 (보도자료)','금융위원회','https://www.fsc.go.kr/no010101/87158']];
+const $=id=>document.getElementById(id), pb=$('pb');
+let st={}; try{st=JSON.parse(localStorage.getItem('pbYears')||'{}')}catch(e){}
+if(st.a)$('pbA').value=st.a; if(st.b)$('pbB').value=st.b;
+const age=y=>2027-(+y); // 2027년 5월 결혼 시점 만 나이(생일 지난 경우)
+function draw(){
+  const a=age($('pbA').value), b=age($('pbB').value), ya=String($('pbA').value).slice(2), yb=String($('pbB').value).slice(2);
+  $('pbAge').textContent=`→ 결혼 시 만 ${a}세 · ${b}세`;
+  const tag=(max,yy,ag)=>!max?`<span class="ok">${yy}년생 ✓</span>`:ag<=max?`<span class="ok">${yy}년생 ✓ (만${ag})</span>`:`<span class="no">${yy}년생 ✗ 만${max}세 초과</span>`;
+  $('pbGrid').innerHTML=P.map(p=>`<div class="pb-c"><h4><span>${p[0]}</span><span class="st ${p[1]}">${{f:'확정',p:'추진',e:'12/31 마감'}[p[1]]}</span></h4>${p[2]} <a href="${p[4]}" target="_blank" rel="noopener">자세히 ↗</a><div class="who">${p[3]?'':'<span class="mid">나이 제한 없음</span>'}${tag(p[3],ya,a)}${tag(p[3],yb,b)}</div></div>`).join('');
+  try{localStorage.setItem('pbYears',JSON.stringify({a:$('pbA').value,b:$('pbB').value}))}catch(e){}
+}
+const t=N.map(n=>`<a href="${n[3]}" target="_blank" rel="noopener"><i>${n[0]}</i>${n[1]} <span style="color:#888">· ${n[2]}</span></a>`).join('');
+$('pbTick').innerHTML=t+t;
+$('pbNews').innerHTML='<li style="color:#ffb070;font-weight:800">📰 최신 뉴스</li>'+N.map(n=>`<li><a href="${n[3]}" target="_blank" rel="noopener">[${n[0]}] ${n[1]}</a> <small>${n[2]}</small></li>`).join('');
+$('pbTg').onclick=()=>{pb.classList.toggle('open');$('pbTg').textContent=pb.classList.contains('open')?'접기 ▲':'혜택 자세히 ▼';};
+$('pbA').oninput=$('pbB').oninput=draw; draw();
+})();
+</script>
+<!-- ===== /정책·뉴스 배너 ===== -->
+
+<div class="wrap">
+  <div class="kicker">◆ 신혼부부 자산관리 3 · 타임라인 + 실행</div>
+  <h1>2027년 5월 <em>결혼까지</em></h1>
+  <p class="lead"><span class="pill" style="font-size:15px" id="dday"></span><br>우리 계획은 <b>이번 주 둘이 할 일</b>로 쪼개야 움직입니다.<br>12월은 <b>연금저축·IRP 마감</b>과 <b>결혼 세액공제 마지막 해(2026)</b>가 겹친 달 — <b>혼인신고 시기</b>를 이번 달에 정하세요.</p>
+
+  <h2 class="reveal"><span class="n">1</span>자산 증식 타임라인 <span class="pill">모션</span></h2>
+  <div class="tl" id="tl"><div class="line"><i id="tlbar"></i></div></div>
+
+  <h2 class="reveal"><span class="n">2</span>이번 주 · 12/7(월) ~ 12/13(일)</h2>
+  <div class="weekgrid reveal" id="week"></div>
+  <div class="grid reveal" style="margin-top:18px">
+    <div class="card"><div class="head"><h3 style="margin:0">✅ 이번 주 우리 할 일</h3><span class="big" id="pw">0%</span></div><div class="bar"><i id="bw" style="width:0;transition:width .5s"></i></div><ul class="todo" id="lw"></ul>
+      <div class="add"><input id="aw" placeholder="할 일 추가 후 Enter"></div></div>
+    <div class="card"><div class="head"><h3 style="margin:0">📅 이번 달 우리 할 일 (12월)</h3><span class="big" id="pm">0%</span></div><div class="bar"><i id="bm" style="width:0;transition:width .5s"></i></div><ul class="todo" id="lm"></ul>
+      <div class="add"><input id="am" placeholder="할 일 추가 후 Enter"></div></div>
+  </div>
+  <p style="text-align:center;margin-top:16px"><button class="btn ghost" onclick="if(confirm('체크 상태를 모두 초기화할까요?')){LS.del('todoCouple');location.reload()}">체크 초기화</button> <button class="btn" onclick="print()">인쇄 / PDF 저장</button></p>
+  <p class="disc">날짜·한도·요건은 2026년 말 일반 기준 요약입니다(세액공제·정책대출·증여공제 요건은 홈택스·주택도시기금에서 꼭 확인). 연말정산 간소화 서비스 오픈일 등은 매년 국세청 공지를 확인하세요.</p>
+</div>
+<script>
+// 공통: 안전한 저장소
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+// 공통: 스크롤 등장 모션 + 숫자 포맷 + 저장
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const won = v => (Math.round(v)).toLocaleString('ko-KR') + '만원';
+const loadFin = () => { try { return JSON.parse(LS.get('finCouple') || 'null'); } catch { return null; } };
+// 숫자 카운트업 애니메이션
+function countTo(el, to, fmt = won) {
+  const from = +(el.dataset.v || 0); el.dataset.v = to;
+  const t0 = performance.now(), d = 600;
+  const tick = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+</script>
+<script>
+// 타임라인
+const T=[
+ ['이번 주','12/7~12/13','머니 데이트','서로 통장·빚 공개, 우리 돈 지도 그리기',true],
+ ['이번 달','~12/31','혼인신고 시기 결정','2026년 신고 시 결혼 세액공제 · 연금 납입'],
+ ['1~2월','2027.1~2','예약 시즌','연말정산 · 신혼여행 항공·숙소 예약 · 예식 잔금 계획'],
+ ['3~4월','2027.3~4','결혼 준비 마무리','공동통장·비상금 3개월 · 신혼집 입주 · 보험 합치기'],
+ ['💒 5월','2027.5','결혼식 · 신혼여행','축의금 정산 → 목표 통장으로 · 여행 예산 지키기'],
+ ['1년+','2028~','우리 집 만들기','비상금 6개월 · 청약·정책대출 · 출산·내 집 마련']];
+const tl=document.getElementById('tl');
+tl.insertAdjacentHTML('beforeend',T.map((t,i)=>`<div class="ms ${t[4]?'now':''}" style="transition-delay:${.2+i*.35}s"><small>${t[1]}</small><div class="dot"></div><small>${t[0]}</small><b>${t[2]}</b><p>${t[3]}</p></div>`).join(''));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){tl.querySelectorAll('.ms').forEach(m=>m.classList.add('in'));document.getElementById('tlbar').style.width='100%';o.disconnect();}}).observe(tl);
+
+{const w=new Date(2027,4,15),t=new Date();t.setHours(0,0,0,0);document.getElementById('dday').textContent='💒 결혼까지 D-'+Math.round((w-t)/864e5)+' (2027년 5월 15일 기준)';}
+// 이번 주 캘린더
+const days=[['월',7],['화',8],['수',9],['목',10],['금',11],['토',12],['일',13]];
+const plan={7:[],8:[],9:['저녁 머니 데이트 예약','신혼여행 갓챠 같이 돌리기'],10:['각자 계좌·빚 목록 정리'],11:['①번 파일 함께 입력'],12:['공동통장 개설','혼인신고 일정 확인'],13:['우리 목표 3개 합의','주간 점검 15분']};
+document.getElementById('week').innerHTML=days.map(([d,n])=>`<div class="day ${n===9?'today':''}"><div class="dn">12/${n} <span>${d}${n===9?' · 오늘':''}</span></div>${(plan[n]||[]).map(x=>`<div class="t">${x}</div>`).join('')}</div>`).join('');
+
+// 체크리스트
+const W=[
+ ['w1','머니 데이트 날짜 잡기 (1~2시간, 편한 분위기로)','비난 없이 "현재 숫자"만 공유하는 자리','수'],
+ ['w2','각자 계좌·대출·카드 목록 뽑아오기','"어카운트인포"·각 은행 앱 내 계좌 한눈에','목'],
+ ['w3','①번 파일에 두 사람 숫자 함께 입력','우리 순자산 첫 기록 — 매달 같은 날 업데이트','금'],
+ ['w4','돈 관리 방식 정하기 (통합 / 공동통장+용돈 / 비율 분담)','용돈 금액은 서로 묻지 않기 규칙 추천','토'],
+ ['w5','공동 생활비 통장 + 공동 비상금 통장 개설','월급 다음날 자동이체로 각자 입금','토'],
+ ['w6','우리 목표 3개 합의 (집·아이·노후 등)','①번 파일 목표표에 금액·날짜 입력','일'],
+ ['w7','주간 점검 15분 — 이번 주 지출·체크 현황','매주 일요일 저녁 둘만의 루틴','일']];
+const M=[
+ ['m1','혼인신고 시기 결정 — 2026년 안 vs 결혼식 후(2027)','올해 12/31까지 신고 → 결혼 세액공제 100만원(정부 미연장 확정, 연장 법안은 발의 중). 2027년 신고 → 현금 혼인지원금 100만원 ‘추진’ 단계. 청약 혼인기간·정책대출 부부합산 소득 영향도 함께 계산 (맨 위 배너 참고)','~12/24'],
+ ['m2','연금저축·IRP 각자 올해 한도까지 납입 검토','1인 900만 한도 · 12/31 입금분까지 공제','~12/24'],
+ ['m3','연말정산 몰아주기 계획: 카드 사용액·의료비 확인','카드는 소득 높은 쪽, 의료비는 낮은 쪽이 유리한 경우 많음','~12/20'],
+ ['m4','ISA(중개형) 각자 1개씩 개설','개설일부터 3년 의무기간 시작 — 일찍 열수록 유리','~12/31'],
+ ['m5','양가 지원금 있다면 증여 신고 계획 세우기','혼인 증여공제 1억 (혼인신고 전후 2년)','~12/31'],
+ ['m6','보험 합치기: 중복 실손·특약 정리, 수익자 서로로 변경','보험료 합계가 월 수입의 10% 이하인지','~12/27'],
+ ['m7','청약통장 둘 다 유지·납입 확인 + 정책대출 자격 체크','신혼부부 특공·디딤돌/버팀목 소득·자산 요건','~12/27'],
+ ['m8','2027 예산 확정: 결혼식·신혼여행(5월)·신혼집 비용 포함','①번 목표 역산값 = 월 자동이체 금액','~12/31'],
+ ['m10','④번 파일로 신혼여행지 후보 3곳 정하기','5월 출발 항공권은 1~2월에 사는 게 유리한 편 — 가격 알림 걸어두기','~12/31'],
+ ['m9','월말 결산 데이트: 순자산 다시 기록, 지난달과 비교','매월 마지막 날 반복','12/31']];
+const S=JSON.parse(LS.get('todoCouple')||'{"done":{},"extra":{"w":[],"m":[]}}');
+const save=()=>LS.set('todoCouple',JSON.stringify(S));
+function render(key,base,listId,pId,bId){
+ const all=base.concat(S.extra[key].map((t,i)=>[key+'x'+i,t,'직접 추가','']));
+ document.getElementById(listId).innerHTML=all.map(([id,t,s,d])=>`<li data-id="${id}" class="${S.done[id]?'done':''}"><span class="cb">✓</span><span class="tx">${t}<small>${s}</small></span>${d?`<span class="pill d">${d}</span>`:''}</li>`).join('');
+ const n=all.filter(a=>S.done[a[0]]).length, p=Math.round(n/all.length*100);
+ countTo(document.getElementById(pId),p,v=>Math.round(v)+'%'); document.getElementById(bId).style.width=p+'%';
+}
+const R=()=>{render('w',W,'lw','pw','bw');render('m',M,'lm','pm','bm');};
+document.addEventListener('click',e=>{const li=e.target.closest('.todo li');if(!li)return;S.done[li.dataset.id]=!S.done[li.dataset.id];save();R();});
+[['aw','w'],['am','m']].forEach(([id,k])=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){S.extra[k].push(e.target.value.trim());e.target.value='';save();R();}}));
+R();
+</script>
+</body></html>

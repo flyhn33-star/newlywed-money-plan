@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신혼부부 머니 플래너</title><style>
+:root{--bg:#f4f2ee;--ink:#141414;--sub:#666;--line:#e2ded7;--or:#f26a10;--or2:#fff1e6;--card:#fff;--ok:#1f9d6b;--bad:#d64545}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;line-height:1.55}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:rgba(244,242,238,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav a{padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:#fff;border:1px solid var(--line)}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+.kicker{text-align:center;color:var(--or);font-weight:800;letter-spacing:.18em;font-size:15px}
+h1{text-align:center;font-size:clamp(36px,6vw,68px);margin:.15em 0 .2em;letter-spacing:-.03em;font-weight:900}
+h1 em{font-style:normal;color:var(--or)}
+.lead{text-align:center;font-size:19px;color:#333;max-width:820px;margin:0 auto 34px}
+.lead b{color:var(--ink)}
+h2{font-size:24px;margin:48px 0 14px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin:10px 0 8px}
+.step{position:relative;padding:20px 8px;text-align:center}
+.step:before,.step:after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--ink)}
+.step:before{top:0;left:0;border-right:0;border-bottom:0}.step:after{bottom:0;right:0;border-left:0;border-top:0}
+.step .ic{font-size:28px}.step .num{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;font-size:11px;font-weight:700;margin:6px 0}
+.step small{display:block;color:var(--sub);font-size:13px}.step b{font-size:15px}
+.step.hl b{color:var(--or)}
+.note{text-align:center;color:var(--sub);font-size:14px}.note b{color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h3{margin:0 0 12px;font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px dashed var(--line);text-align:left}
+td input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:right;background:#fcfbf9}
+td input.txt{text-align:left}
+input:focus,select:focus{outline:2px solid var(--or);border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi small{color:var(--sub);font-size:13px}.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.kpi .t{font-size:13px;margin-top:4px}
+.good{color:var(--ok)}.warn{color:var(--or)}.badc{color:var(--bad)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--or2);color:var(--or);font-size:12px;font-weight:700}
+.btn{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.disc{margin-top:40px;font-size:12.5px;color:var(--sub);text-align:center}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media print{nav,.btn{display:none}body{background:#fff}}
+/* ===== 모션: 단계 흐름 ===== */
+.flow{position:relative}
+.flow .rail{position:absolute;left:4%;right:4%;top:50%;height:2px;background:repeating-linear-gradient(90deg,#cfc9bf 0 8px,transparent 8px 14px);z-index:0}
+.flow .coin{position:absolute;top:calc(50% - 9px);left:4%;width:18px;height:18px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(242,106,16,.18),0 0 18px rgba(242,106,16,.6);z-index:2;animation:coin 7s linear infinite}
+@keyframes coin{0%{left:3%;opacity:0}4%{opacity:1}96%{opacity:1}100%{left:95%;opacity:0}}
+.flow .step{z-index:1;background:rgba(244,242,238,.85);animation:lit 7s infinite;animation-delay:calc(var(--i) * 1s)}
+.flow .step .ic{display:inline-block;animation:pop 7s infinite;animation-delay:calc(var(--i) * 1s)}
+@keyframes lit{0%,14%{background:rgba(244,242,238,.85)}3%,9%{background:var(--or2)}}
+@keyframes pop{0%,14%{transform:scale(1)}4%{transform:scale(1.35) rotate(-6deg)}8%{transform:scale(1)}}
+.flow .step:nth-child(n){--c:var(--ink)}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.flow .coin,.flow .step,.flow .step .ic{animation:none}.reveal{opacity:1;transform:none}}
+
+@media(max-width:900px){.flow .rail,.flow .coin{display:none}}
+</style>
+<style>.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
+.hub a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px;transition:.25s}
+.hub a:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:8px 8px 0 var(--or)}
+.hub .e{font-size:40px}.hub b{display:block;font-size:19px;margin:8px 0 4px}.hub small{color:#555;font-size:14px}</style></head>
+<body><div class="wrap">
+<div class="kicker">◆ 2027년 5월 결혼 · 신혼부부 머니 플래너</div>
+<h1>우리 돈, <em>같이 키우기</em></h1>
+<p class="lead">숫자는 <b>각자 브라우저에만 저장</b>되고 어디에도 전송되지 않습니다.<br>같은 기기·같은 브라우저에서 열면 이어서 쓸 수 있어요.</p>
+<div class="hub"><a href="01_재무현황_목표.html"><div class="e">💒</div><span class="pill">01</span><b>재무현황 · 우리 목표</b><small>두 사람 순자산·현금흐름, 결혼자금 저금통, 목표 역산</small></a><a href="02_극대화전략_포트폴리오.html"><div class="e">✨</div><span class="pill">02</span><b>극대화 전략 · 포트폴리오</b><small>돈이 흐르는 순서, 부부 각자 세제혜택 계좌, 자산 배분 예시</small></a><a href="03_타임라인_할일.html"><div class="e">✅</div><span class="pill">03</span><b>타임라인 · 할 일</b><small>이번 주·이번 달 체크리스트, 결혼까지 D-day 로드맵</small></a><a href="04_신혼여행_갓챠.html"><div class="e">🎰</div><span class="pill">04</span><b>신혼여행 갓챠 · 예산</b><small>여행지 뽑기, 찜, 여행 예산 짜기, 커플 미션</small></a></div>
+<p class="disc">교육·계획용 도구이며 투자·세무 자문이 아닙니다. 정부 정책은 2026.12.10 기준 보도 내용 요약으로, 신청 전 공식 사이트에서 확인하세요.</p>
+</div></body></html>
